@@ -1,0 +1,204 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-header {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  padding: 15px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.header-title-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  letter-spacing: -0.5px;
+}
+
+.header-divider {
+  color: var(--border-color);
+}
+
+.session-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  background-color: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.workspace-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.chat-panel-wrapper {
+  width: 40%;
+  border-right: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.insights-panel-wrapper {
+  width: 60%;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: var(--bg-light);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.insights-grid-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.insights-grid-bottom {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 20px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--accent-blue);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-blue);
+}
+
+.btn-primary:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.btn-danger-outline {
+  background-color: white;
+  border: 1px solid #fecaca;
+  color: var(--color-urgent);
+}
+
+.btn-danger-outline:hover {
+  background-color: #fff1f2;
+}
+
+.btn-danger-outline:disabled {
+  border-color: var(--border-color);
+  color: #94a3b8;
+  cursor: not-allowed;
+  background-color: white;
+}
+
+.btn-logout {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.btn-logout:hover {
+  color: var(--color-urgent);
+}
+
+/* Layout Styling for the Summary and SOAP Area */
+.summary-card-container {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4a5568;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.summary-text {
+  font-size: 0.95rem;
+  color: #2d3748;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* SOAP Box Inner Container */
+.soap-note-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 15px;
+}
+
+.soap-title {
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 0.02em;
+}
+
+.soap-section {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+  color: #334155;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.4;
+}
+
+.soap-section:last-child {
+  margin-bottom: 0;
+}
+
+.soap-label {
+  font-weight: bold;
+  min-width: 110px;
+  color: #475569;
+  display: inline-block;
+}
+
+.soap-content {
+  color: #1e293b;
+  flex: 1;
+}

@@ -1,0 +1,205 @@
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* Creates an internal inset depth effect simulating an embedded physical console terminal */
+  background: linear-gradient(145deg, #f1f5f9, #ffffff);
+  box-shadow: inset 3px 3px 10px rgba(15, 23, 42, 0.06), 
+              inset -3px -3px 10px rgba(255, 255, 255, 0.8);
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* Subtle backing vertical lines reminiscent of a micro-grid matrix */
+  background-size: 100% 40px;
+  background-image: linear-gradient(rgba(226, 232, 240, 0.2) 1px, transparent 1px);
+}
+
+.chat-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  gap: 12px;
+}
+
+.chat-empty-state p {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.chat-empty-state span {
+  font-size: 12px;
+  max-width: 260px;
+  color: var(--text-muted);
+}
+
+.msg-wrapper {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+}
+
+.msg-wrapper.patient {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.msg-wrapper.agent {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.msg-meta {
+  margin-bottom: 6px;
+}
+
+.msg-author {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* 🧱 THE 3D INTERACTIVE BUBBLES */
+.msg-bubble {
+  padding: 14px 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Patient Bubble: Soft structural extrusion with crisp bottom shadow */
+.msg-wrapper.patient .msg-bubble {
+  background: linear-gradient(135deg, var(--accent-blue), var(--primary-blue));
+  color: #ffffff;
+  border-radius: 16px 16px 4px 16px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3),
+              2px 4px 0px rgba(15, 23, 42, 0.15);
+}
+
+/* Agent Bubble: Clean layered porcelain block structure */
+.msg-wrapper.agent .msg-bubble {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: 0 4px 12px rgba(148, 163, 184, 0.12),
+              inset 0 1px 0 #ffffff,
+              -2px 4px 0px rgba(148, 163, 184, 0.2);
+}
+
+.msg-bubble:hover {
+  transform: translateY(-2px);
+}
+
+.msg-time {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* 📥 THE TACTICAL CAPTURE DECK (Input Box Area) */
+.chat-input-area {
+  padding: 20px 24px 24px 24px;
+  background: #ffffff;
+  border-top: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 -8px 20px rgba(15, 23, 42, 0.03);
+}
+
+/* Recessed tactile entry tray */
+.chat-input {
+  width: 100%;
+  padding: 14px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  color: var(--text-main);
+  /* Inset shadow creates the visual drop-down depth into the baseboard chassis */
+  box-shadow: inset 1px 2px 5px rgba(15, 23, 42, 0.06),
+              0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: all 0.2s ease;
+}
+
+.chat-input:focus {
+  background-color: #ffffff;
+  border-color: var(--accent-blue);
+  box-shadow: inset 0 0 0 1px var(--accent-blue),
+              0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.chat-input:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  border-color: #e2e8f0;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.chat-input-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.input-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Heavy, clickable metallic-style primary command button */
+.btn-send {
+  padding: 10px 20px;
+  background: linear-gradient(180deg, #3b82f6 0%, var(--accent-blue) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2),
+              0 3px 0px #1d4ed8; /* Gives a real physical thickness profile */
+  transition: all 0.1s ease;
+}
+
+.btn-send:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.btn-send:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 1px rgba(37, 99, 235, 0.2), 0 1px 0px #1d4ed8;
+}
+
+.btn-send:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
